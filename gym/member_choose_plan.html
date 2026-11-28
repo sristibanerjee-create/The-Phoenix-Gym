@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}Confirm Membership | The Phoenix Gym{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+
+    <h2>Confirm Your Membership</h2>
+
+    <p>Please review your selected membership plan.</p>
+
+    <div class="dashboard-record">
+
+        <p>
+            <strong>Member:</strong>
+            {{ request.user.get_full_name }}
+        </p>
+
+        <p>
+            <strong>Plan:</strong>
+            {{ plan.name }}
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            ₹{{ plan.price }}
+        </p>
+
+        <p>
+            <strong>Duration:</strong>
+            {{ plan.duration_months }} month(s)
+        </p>
+
+        <p>
+            <strong>Facilities:</strong>
+            {{ plan.description|default:"Refer to the membership plan details." }}
+        </p>
+
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit">
+            Confirm Membership
+        </button>
+
+    </form>
+
+    <p style="margin-top: 20px; text-align: center;">
+        <a href="{% url 'home' %}">
+            ← Go Back to Membership Plans
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}

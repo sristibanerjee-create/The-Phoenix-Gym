@@ -1,0 +1,122 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="admin-list-page">
+
+    <div class="admin-list-heading">
+        <div>
+            <h2>Trainer Applications</h2>
+            <p>Review qualifications and manage trainer applications.</p>
+        </div>
+
+        <span class="record-count">
+            {{ items|length }} Applications
+        </span>
+    </div>
+
+    <div class="admin-member-grid">
+
+        {% for application in items %}
+        <article class="admin-member-card">
+
+            <div class="member-card-top">
+                <div class="member-avatar">
+                    {{ application.member.profile.user.first_name|first|upper }}
+                </div>
+
+                <div>
+                    <h3>
+                        {{ application.member.profile.user.get_full_name|default:application.member.profile.user.username }}
+                    </h3>
+
+                    <span class="member-username">
+                        Application #{{ application.application_id }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="member-card-details">
+
+                <div>
+                    <span class="detail-label">STATUS</span>
+                    <p>{{ application.get_status_display }}</p>
+                </div>
+
+                <div>
+                    <span class="detail-label">APPLIED ON</span>
+                    <p>{{ application.applied_on }}</p>
+                </div>
+
+                <div>
+                    <span class="detail-label">CURRENT STAGE</span>
+                    <p>{{ application.current_stage }}</p>
+                </div>
+
+                <div>
+                    <span class="detail-label">PROGRESS</span>
+                    <p>{{ application.progress_percentage }}%</p>
+                </div>
+
+            </div>
+
+            <div class="member-card-footer">
+
+                <p>
+                    <strong>Certification:</strong>
+                    {{ application.certification_details|default:"Not provided" }}
+                </p>
+
+                {% if application.status == "pending" or application.status == "in_progress" %}
+
+                    <a
+                        href="{% url 'admin_application_review' application.application_id %}"
+                        class="action-button edit-button"
+                    >
+                        Review Application →
+                    </a>
+
+                {% elif application.status == "approved" %}
+
+                    <div class="review-result">
+                        <h3>✓ Application Approved</h3>
+                        <p>
+                            <strong>Admin Remarks:</strong>
+                            {{ application.admin_remarks|default:"No remarks provided." }}
+                        </p>
+                    </div>
+
+                {% elif application.status == "rejected" %}
+
+                    <div class="review-result">
+                        <h3>✕ Application Rejected</h3>
+                        <p>
+                            <strong>Admin Remarks:</strong>
+                            {{ application.admin_remarks|default:"No remarks provided." }}
+                        </p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-state">
+            <h3>No Applications Found</h3>
+            <p>New trainer applications will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a class="button back-dashboard" href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Assigned Members</h2>
+
+{% for member in items %}
+    <article class="card">
+        <h3>{{ member.profile.user.get_full_name }}</h3>
+        <p><strong>Username:</strong> {{ member.profile.user.username }}</p>
+        <p><strong>Fitness Goal:</strong> {{ member.fitness_goal }}</p>
+        <p><strong>Phone:</strong> {{ member.phone }}</p>
+    </article>
+{% empty %}
+    <p>No members are currently assigned to you.</p>
+{% endfor %}
+
+<a class="button" href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+{% endblock %}

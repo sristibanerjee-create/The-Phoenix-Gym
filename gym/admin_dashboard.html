@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<main class="admin-dashboard">
+
+    <div class="admin-heading">
+        <span class="section-tag">THE PHOENIX GYM</span>
+        <h2>Admin Dashboard</h2>
+        <p>Manage your gym, members, trainers and operations.</p>
+    </div>
+
+    <div class="cards">
+
+        <article class="card admin-stat">
+            <span class="admin-stat-label">TOTAL MEMBERS</span>
+            <h2>{{ members }}</h2>
+            <p>Registered members</p>
+        </article>
+
+        <article class="card admin-stat">
+            <span class="admin-stat-label">TOTAL TRAINERS</span>
+            <h2>{{ trainers }}</h2>
+            <p>Registered trainers</p>
+        </article>
+
+        <article class="card admin-stat">
+            <span class="admin-stat-label">SUBSCRIPTIONS</span>
+            <h2>{{ memberships }}</h2>
+            <p>Recorded subscriptions</p>
+        </article>
+
+        <article class="card admin-stat">
+            <span class="admin-stat-label">MEMBERSHIP PLANS</span>
+            <h2>{{ plans }}</h2>
+            <p>Available plans</p>
+        </article>
+
+        <article class="card admin-stat">
+            <span class="admin-stat-label">TRAINER APPLICATIONS</span>
+            <h2>{{ applications }}</h2>
+            <p>Applications received</p>
+        </article>
+
+        <article class="card admin-stat">
+            <span class="admin-stat-label">WORKOUT PLANS</span>
+            <h2>{{ workouts }}</h2>
+            <p>Created workout plans</p>
+        </article>
+
+    </div>
+
+    <section class="admin-actions">
+        <div class="admin-actions-heading">
+            <span class="section-tag">CONTROL CENTRE</span>
+            <h3>Management</h3>
+            <p>Choose an area to manage.</p>
+        </div>
+
+        <div class="admin-action-grid">
+            <a class="admin-action" href="{% url 'admin_members' %}">
+                <span>01</span>
+                <strong>Manage Members</strong>
+                <small>View registered members</small>
+            </a>
+
+            <a class="admin-action" href="{% url 'admin_trainers' %}">
+                <span>02</span>
+                <strong>Manage Trainers</strong>
+                <small>View trainer profiles</small>
+            </a>
+
+            <a class="admin-action" href="{% url 'membership_list' %}">
+                <span>03</span>
+                <strong>Memberships</strong>
+                <small>Manage subscriptions</small>
+            </a>
+
+            <a class="admin-action" href="{% url 'plans' %}">
+                <span>04</span>
+                <strong>Membership Plans</strong>
+                <small>View and add plans</small>
+            </a>
+
+            <a class="admin-action" href="{% url 'attendance_create' %}">
+                <span>05</span>
+                <strong>Attendance</strong>
+                <small>Record member attendance</small>
+            </a>
+
+            <a class="admin-action" href="{% url 'admin_applications' %}">
+                <span>06</span>
+                <strong>Trainer Applications</strong>
+                <small>Review applications</small>
+            </a>
+
+            <a class="admin-action" href="{% url 'admin_workouts' %}">
+                <span>07</span>
+                <strong>Workout Plans</strong>
+                <small>View workout assignments</small>
+            </a>
+
+            <a class="admin-action django-admin-link" href="/admin/">
+                <span>08</span>
+                <strong>Django Admin</strong>
+                <small>Open administration site</small>
+            </a>
+        </div>
+    </section>
+
+</main>
+
+{% endblock %}

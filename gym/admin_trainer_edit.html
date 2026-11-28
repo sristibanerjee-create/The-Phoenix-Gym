@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="admin-form-page">
+    <h1>Edit Trainer Details</h1>
+    <p>Update the trainer's account and professional information.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="dashboard-action-button">
+            Save Trainer Details
+        </button>
+
+        <a href="{% url 'admin_trainers' %}" class="trainer-outline-btn">
+            Cancel
+        </a>
+    </form>
+</div>
+
+{% endblock %}

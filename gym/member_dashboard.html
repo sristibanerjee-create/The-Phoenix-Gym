@@ -1,0 +1,524 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="member-dashboard">
+
+    <!-- DASHBOARD HEADER -->
+    <div class="member-dashboard-header">
+        <div>
+            <h1>Member Dashboard</h1>
+            <p>Welcome, {{ request.user.first_name|default:request.user.username }}!</p>
+        </div>
+
+        <div class="dashboard-welcome-tag">
+            THE PHOENIX GYM
+        </div>
+    </div>
+
+    <!-- AUTO-DISMISSING MESSAGES -->
+    {% if messages %}
+        <div class="dashboard-messages">
+            {% for message in messages %}
+                <div class="dashboard-message auto-dismiss-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- DASHBOARD GRID -->
+    <div class="member-dashboard-grid">
+
+        <!-- PROFILE -->
+        <section class="dashboard-tile">
+
+            <div class="tile-heading member-profile-heading">
+                <div class="member-profile-title">
+                    <span class="tile-icon">👤</span>
+                    <h3>My Profile</h3>
+                </div>
+
+                <a href="{% url 'member_profile_edit' %}"
+                   class="trainer-outline-btn">
+                    ✎ Edit Profile
+                </a>
+            </div>
+
+            
+            <div class="tile-content profile-details">
+
+                <p>
+                    <strong>Name:</strong>
+                    <span class="profile-value">
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span class="profile-value">
+                        {{ request.user.email }}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <span class="profile-value">
+                        {{ profile.phone|default:"Not provided" }}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Date of Birth:</strong>
+                    <span class="profile-value">
+                        {{ profile.date_of_birth|date:"M d, Y"|default:"Not provided" }}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Fitness Goal:</strong>
+                    <span class="profile-value">
+                        {{ profile.fitness_goal|default:"Not specified" }}
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Joined On:</strong>
+                    <span class="profile-value">
+                        {{ profile.joined_on|date:"M d, Y" }}
+                    </span>
+                </p>
+
+            </div>
+
+        </section>
+
+        
+        <!-- MEMBERSHIPS -->
+        <section class="dashboard-tile">
+
+            <div class="tile-heading">
+                <span class="tile-icon">💳</span>
+                <h3>My Memberships</h3>
+            </div>
+
+            <div class="tile-content">
+
+                {% if memberships %}
+
+                    {% for membership in memberships %}
+
+                        <div class="dashboard-record">
+
+                            <p>
+                                <strong>Plan:</strong>
+                                {{ membership.plan.name }}
+                            </p>
+
+                            <p>
+                                <strong>Price:</strong>
+                                ₹{{ membership.plan.price }}
+                            </p>
+
+                            <p>
+                                <strong>Start Date:</strong>
+                                {{ membership.start_date|date:"M d, Y" }}
+                            </p>
+
+                            <p>
+                                <strong>End Date:</strong>
+                                {{ membership.end_date|date:"M d, Y" }}
+                            </p>
+
+                            <p>
+                                <strong>Status:</strong>
+
+                                <span class="status-label">
+                                    {{ membership.status|title }}
+                                </span>
+                            </p>
+
+                            {% if forloop.first %}
+
+                                <a
+                                    href="{% url 'member_change_plan' membership.subscription_id %}"
+                                    class="dashboard-action-button">
+
+                                    ✎ Change Membership Plan
+
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="empty-message">
+                        You do not have any memberships yet.
+                    </p>
+
+                    <a href="{% url 'home' %}" class="dashboard-action-button">
+                        Browse Membership Plans
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        <!-- MY ATTENDANCE -->
+        <section class="dashboard-tile">
+
+            <div class="tile-heading">
+                <span class="tile-icon">📅</span>
+                <h3>My Attendance</h3>
+            </div>
+
+            <div class="tile-content">
+
+                {% if attendance %}
+
+                    {% for record in attendance %}
+
+                        <div class="dashboard-record">
+
+                            <p>
+                                <strong>Date:</strong>
+                                {{ record.attendance_date|date:"M d, Y" }}
+                            </p>
+
+                            <p>
+                                <strong>Status:</strong>
+
+                                <span class="status-label">
+                                    {{ record.status|title }}
+                                </span>
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="empty-message">
+                        No attendance records found yet.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+        <!-- FITNESS PROGRESS -->
+        <section class="dashboard-tile">
+
+            <div class="tile-heading">
+                <span class="tile-icon">📈</span>
+                <h3>My Fitness Progress</h3>
+            </div>
+
+            <div class="tile-content">
+
+                {% if progress_records %}
+                    {% for record in progress_records %}
+
+                        <div class="dashboard-record">
+                            <p>
+                                <strong>Date:</strong>
+                                {{ record.record_date|date:"M d, Y" }}
+                            </p>
+
+                            <p>
+                                <strong>Weight:</strong>
+                                {{ record.weight }} kg
+                            </p>
+
+                            <p>
+                                <strong>Body Fat:</strong>
+                                {% if record.body_fat %}
+                                    {{ record.body_fat }}%
+                                {% else %}
+                                    Not recorded
+                                {% endif %}
+                            </p>
+
+                            <p>
+                                <strong>Remarks:</strong>
+                                {{ record.remarks|default:"No remarks" }}
+                            </p>
+                        </div>
+
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-message">
+                        No fitness progress records found.
+                    </p>
+                {% endif %}
+
+            </div>
+        </section>
+
+        <!-- TRAINER APPLICATION AND ADMIN REVIEW -->
+        <section class="dashboard-tile trainer-review-tile">
+
+            <div class="tile-heading">
+                <span class="tile-icon">📋</span>
+                <h3>Trainer Application & Admin Review</h3>
+            </div>
+
+            <div class="tile-content">
+
+                {% if trainer_applications %}
+
+                    {% for application in trainer_applications %}
+
+                        <div class="application-review-card">
+
+                            <div class="application-status-header">
+
+                                <div>
+                                    <p class="application-label">
+                                        APPLICATION STATUS
+                                    </p>
+
+                                    <h4>
+                                        {{ application.status|title }}
+                                    </h4>
+                                </div>
+
+                                <span class="application-status-badge
+                                    {% if application.status == 'approved' %}
+                                        approved
+                                    {% elif application.status == 'rejected' %}
+                                        rejected
+                                    {% elif application.status == 'in_progress' %}
+                                        in-progress
+                                    {% else %}
+                                        pending
+                                    {% endif %}">
+
+                                    {{ application.status|title }}
+
+                                </span>
+
+                            </div>
+
+                            <div class="application-details-grid">
+
+                                <div>
+                                    <span>Specialization</span>
+                                    <strong>
+                                        {{ application.specialization|default:"Not provided" }}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Experience</span>
+                                    <strong>
+                                        {{ application.experience_years }} years
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Applied On</span>
+                                    <strong>
+                                        {{ application.applied_on|date:"M d, Y" }}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Current Stage</span>
+                                    <strong>
+                                        {{ application.current_stage }}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <div class="application-progress-section">
+
+                                <div class="progress-heading">
+                                    <span>Admin Review Progress</span>
+                                    <strong>
+                                        {{ application.progress_percentage }}%
+                                    </strong>
+                                </div>
+
+                                <progress
+                                    class="application-progress-bar"
+                                    value="{{ application.progress_percentage }}"
+                                    max="100">
+                                </progress>
+
+                            </div>
+
+                            <div class="admin-remarks">
+                                <h4>Admin Remarks</h4>
+
+                                <p>
+                                    {{ application.admin_remarks|default:"Your application is awaiting review by the admin team." }}
+                                </p>
+                            </div>
+
+                            {% if application.status == "approved" %}
+
+                                <div class="application-result approved-result">
+                                    Congratulations! Your trainer application has been approved.
+                                </div>
+
+                            {% elif application.status == "rejected" %}
+
+                                <div class="application-result rejected-result">
+                                    Your application has been rejected. Please check the admin remarks.
+                                </div>
+
+                            {% else %}
+
+                                <div class="application-result pending-result">
+                                    Your application is being reviewed. Please check back for updates.
+                                </div>
+
+                                <a
+                                    href="{% url 'trainer_application_edit' application.application_id %}"
+                                    class="dashboard-action-button">
+                                    ✎ Edit Application
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="no-application">
+
+                        <h4>Become a Phoenix Gym Trainer!</h4>
+
+                        <p>
+                            Interested in joining our team of fitness professionals?
+                            Submit your qualifications and experience for admin review.
+                        </p>
+
+                        <a href="{% url 'trainer_application_create' %}"
+                           class="dashboard-action-button">
+                            Apply to Become a Trainer
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+        </section>
+
+       
+        <!-- AVAILABLE TRAINERS -->
+        <section class="dashboard-tile trainers-tile">
+
+            <div class="tile-heading">
+                <span class="tile-icon">🏋️</span>
+                <h3>Available Trainers</h3>
+            </div>
+
+            <div class="tile-content">
+
+                {% if selected_trainer %}
+
+                    <div class="dashboard-record selected-trainer-info">
+                        <p><strong>Your Selected Trainer</strong></p>
+
+                        <h4>
+                            {{ selected_trainer.profile.user.get_full_name|default:selected_trainer.profile.user.username }}
+                        </h4>
+
+                        <p>
+                            {{ selected_trainer.specialization }}
+                        </p>
+                    </div>
+
+                {% else %}
+
+                    <p class="empty-message">
+                        You have not selected a trainer yet.
+                        Choose the trainer you would like to train with.
+                    </p>
+
+                {% endif %}
+
+                {% if trainers %}
+
+                    <div class="available-trainers-grid">
+
+                        {% for trainer in trainers %}
+
+                            <div class="trainer-card">
+
+                                <h4>
+                                    {{ trainer.profile.user.get_full_name|default:trainer.profile.user.username }}
+                                </h4>
+
+                                <p>
+                                    <strong>Specialization:</strong>
+                                    {{ trainer.specialization|default:"General Fitness" }}
+                                </p>
+
+                                <p>
+                                    <strong>Experience:</strong>
+                                    {{ trainer.experience_years }} years
+                                </p>
+
+                                {% if selected_trainer and selected_trainer.trainer_id == trainer.trainer_id %}
+
+                                    <div class="trainer-selected-label">
+                                        ✓ Currently Selected
+                                    </div>
+
+                                {% else %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'member_select_trainer' trainer.trainer_id %}"
+                                        class="trainer-selection-form">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit">
+                                            Select This Trainer
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <p class="empty-message">
+                        No trainers are currently available.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="admin-list-page">
+
+    <div class="review-page-heading">
+        <h2>Edit Trainer Application</h2>
+        <p>Update your qualifications and professional experience.</p>
+    </div>
+
+    <div class="review-card">
+
+        <div class="review-card-header">
+            <div>
+                <span class="review-label">APPLICATION</span>
+                <h3>Application #{{ application.application_id }}</h3>
+            </div>
+
+            <span class="application-status">
+                {{ application.get_status_display }}
+            </span>
+        </div>
+
+        <form method="post" class="review-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="error-message">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="error-message">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="review-actions">
+
+                <button type="submit" class="approve-button">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'dashboard' %}"
+                   class="reject-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

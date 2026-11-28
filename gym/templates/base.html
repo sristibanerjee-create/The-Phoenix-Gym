@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}The Phoenix Gym{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <!-- Gym Branding -->
+        <a href="{% url 'home' %}" class="brand">
+
+            <span class="brand-icon">P</span>
+
+            <span class="brand-text">
+                <span class="brand-name">
+                    THE <span>PHOENIX</span> GYM
+                </span>
+
+                <small>RISE STRONGER. EVERY DAY.</small>
+            </span>
+
+        </a>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+
+                {% if user.is_superuser %}
+                    <a href="{% url 'plans' %}">Plans</a>
+                    <a href="{% url 'membership_list' %}">Subscriptions</a>
+                {% endif %}
+
+                <form method="post" action="{% url 'logout' %}" class="nav-form">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-logout">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}" class="nav-join">Join Now</a>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <div class="footer-brand">THE PHOENIX GYM</div>
+
+        <p>Build Your Strength. Build Yourself.</p>
+
+        <p class="copyright">
+            © {% now "Y" %} The Phoenix Gym. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

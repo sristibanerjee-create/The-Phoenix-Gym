@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="trainer-edit-page">
+
+    <div class="trainer-edit-heading">
+        <span class="trainer-eyebrow">ACCOUNT SETTINGS</span>
+        <h2>Edit Trainer Profile</h2>
+        <p>Keep your professional information up to date.</p>
+    </div>
+
+    <div class="trainer-edit-card">
+
+        <div class="trainer-section-heading">
+            <h3>Professional Details</h3>
+            <span class="trainer-edit-badge">TRAINER PROFILE</span>
+        </div>
+
+        <form method="post" class="trainer-edit-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="trainer-edit-field">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="trainer-field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="trainer-field-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="trainer-edit-actions">
+                <button type="submit" class="trainer-primary-btn">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'dashboard' %}"
+                   class="trainer-cancel-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</section>
+
+{% endblock %}

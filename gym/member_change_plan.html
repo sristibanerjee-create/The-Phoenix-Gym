@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block title %}Change Membership Plan | The Phoenix Gym{% endblock %}
+
+{% block content %}
+
+<section class="panel">
+
+    <h2>Change Your Membership</h2>
+
+    <p>
+        Select a new plan for your existing Phoenix Gym account.
+    </p>
+
+    <div class="dashboard-record">
+
+        <h3>Current Membership</h3>
+
+        <p>
+            <strong>Plan:</strong>
+            {{ current_subscription.plan.name }}
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            ₹{{ current_subscription.plan.price }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ current_subscription.status|title }}
+        </p>
+
+    </div>
+
+    {% if plans %}
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <label for="plan_id">
+                Select New Membership Plan
+            </label>
+
+            <select name="plan_id" id="plan_id" required>
+
+                <option value="">
+                    Select a plan
+                </option>
+
+                {% for plan in plans %}
+
+                    <option value="{{ plan.plan_id }}">
+
+                        {{ plan.name }} -
+                        ₹{{ plan.price }} -
+                        {{ plan.duration_months }} month(s)
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <div class="dashboard-record">
+
+                <p><strong>Please note:</strong></p>
+
+                <p>
+                    Your previous active membership will be cancelled.
+                </p>
+
+                <p>
+                    Your new membership will start immediately,
+                    and its duration will be calculated from today.
+                </p>
+
+                <p>
+                    Unused days from your previous membership
+                    will not be carried forward.
+                </p>
+
+            </div>
+
+            <button type="submit">
+                Confirm Membership Change
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <p class="empty-message">
+            No alternative active membership plans are available.
+        </p>
+
+    {% endif %}
+
+    <p style="text-align:center; margin-top:20px;">
+        <a href="{% url 'dashboard' %}">
+            ← Back to Dashboard
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}

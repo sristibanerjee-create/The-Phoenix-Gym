@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="admin-list-page">
+
+    <div class="admin-list-heading">
+        <div>
+            <h2>All Workout Plans</h2>
+            <p>View and manage workout plans assigned to gym members.</p>
+        </div>
+
+        <span class="record-count">{{ items|length }} Workouts</span>
+    </div>
+
+    <div class="workout-actions">
+        <a class="button"
+           href="{% url 'admin_workout_create' %}">
+            + Add New Workout Plan
+        </a>
+    </div>
+
+    <div class="workout-grid">
+
+        {% for workout in items %}
+        <article class="workout-card">
+
+            <div class="workout-card-header">
+                <div>
+                    <span class="workout-label">WORKOUT PLAN</span>
+                    <h3>{{ workout.workout_name }}</h3>
+                </div>
+
+                <span class="workout-icon">✦</span>
+            </div>
+
+            <div class="workout-people">
+
+                <div class="workout-person">
+                    <span class="person-label">TRAINER</span>
+                    <strong>
+                        {{ workout.trainer.profile.user.get_full_name|default:workout.trainer.profile.user.username }}
+                    </strong>
+                </div>
+
+                <div class="workout-person">
+                    <span class="person-label">MEMBER</span>
+                    <strong>
+                        {{ workout.member.profile.user.get_full_name|default:workout.member.profile.user.username }}
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="workout-dates">
+                <div>
+                    <span>Start Date</span>
+                    <strong>{{ workout.start_date }}</strong>
+                </div>
+
+                <div>
+                    <span>End Date</span>
+                    <strong>{{ workout.end_date }}</strong>
+                </div>
+            </div>
+
+            <div class="workout-notes">
+                <strong>Notes</strong>
+                <p>{{ workout.notes|default:"No additional notes." }}</p>
+            </div>
+
+            <div class="workout-card-actions">
+                <a class="button"
+                   href="{% url 'admin_workout_update' workout.workout_id %}">
+                    Edit Workout
+                </a>
+            </div>
+
+        </article>
+
+        {% empty %}
+        <div class="empty-state">
+            <h3>No Workout Plans Found</h3>
+            <p>Create your first workout plan using the button above.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <a class="button back-dashboard" href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+</section>
+
+{% endblock %}

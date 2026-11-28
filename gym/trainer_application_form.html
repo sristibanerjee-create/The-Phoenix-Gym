@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="trainer-application-page">
+
+    <div class="trainer-application-card">
+
+        <div class="application-heading">
+            <span>CAREER OPPORTUNITY</span>
+            <h2>Become a Phoenix Gym Trainer</h2>
+            <p>
+                Share your qualifications and experience.
+                Our admin team will review your application.
+            </p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="application-form-field">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="application-submit-button">
+                Submit Application
+            </button>
+
+            <a href="{% url 'dashboard' %}" class="application-cancel-link">
+                Cancel and Return to Dashboard
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

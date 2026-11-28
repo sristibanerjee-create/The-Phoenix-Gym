@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="admin-list-page">
+
+    <div class="admin-list-heading">
+        <div>
+            <h2>Membership Plans</h2>
+            <p>Manage the membership packages offered by Phoenix Gym.</p>
+        </div>
+
+        <span class="record-count">{{ items|length }} Plans</span>
+    </div>
+
+    <div class="plan-grid">
+
+        {% for p in items %}
+        <article class="plan-card">
+
+            <div class="plan-card-header">
+                <h3>{{ p.name }}</h3>
+
+                {% if p.active %}
+                    <span class="plan-status active-status">Active</span>
+                {% else %}
+                    <span class="plan-status inactive-status">Inactive</span>
+                {% endif %}
+            </div>
+
+            <div class="plan-price">
+                <span class="currency-symbol">₹</span>{{ p.price }}
+            </div>
+
+            <p class="plan-duration">
+                {{ p.duration_months }} month{{ p.duration_months|pluralize }}
+            </p>
+
+            <div class="plan-description">
+                {{ p.description|default:"No description available." }}
+            </div>
+
+        </article>
+
+        {% empty %}
+        <div class="empty-state">
+            <h3>No Membership Plans</h3>
+            <p>Create a plan to display it here.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="plan-page-actions">
+        <a class="button add-plan-button" href="{% url 'plan_create' %}">
+            + Add New Plan
+        </a>
+
+        <a class="button back-dashboard" href="{% url 'dashboard' %}">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

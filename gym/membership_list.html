@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="admin-list-page">
+
+    <div class="admin-list-heading">
+        <div>
+            <h2>Manage Memberships</h2>
+            <p>View and manage member subscriptions.</p>
+        </div>
+
+        <span class="record-count">
+            {{ items|length }} Memberships
+        </span>
+    </div>
+
+    <div class="membership-grid">
+
+        {% for m in items %}
+
+        <article class="membership-card">
+
+            <div class="membership-card-header">
+                <h3>
+                    {{ m.member.profile.user.get_full_name|default:m.member.profile.user.username }}
+                </h3>
+
+                <span class="membership-status">
+                    {{ m.get_status_display }}
+                </span>
+            </div>
+
+            <p>
+                <strong>Plan:</strong>
+                {{ m.plan.name }}
+            </p>
+
+            <p>
+                <strong>Price:</strong>
+                ₹{{ m.plan.price }}
+            </p>
+
+            <p>
+                <strong>Start Date:</strong>
+                {{ m.start_date }}
+            </p>
+
+            <p>
+                <strong>End Date:</strong>
+                {{ m.end_date }}
+            </p>
+
+            <div class="membership-actions">
+
+                <a
+                    href="{% url 'membership_update' m.subscription_id %}"
+                    class="action-button edit-button"
+                >
+                    Edit
+                </a>
+
+                <a
+                    href="{% url 'membership_delete' m.subscription_id %}"
+                    class="action-button delete-button"
+                >
+                    Delete
+                </a>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-state">
+            <h3>No Memberships Found</h3>
+            <p>Member subscriptions will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="button back-dashboard">
+        ← Back to Dashboard
+    </a>
+
+</section>
+
+{% endblock %}

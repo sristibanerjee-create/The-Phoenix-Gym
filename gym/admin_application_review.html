@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="admin-list-page">
+    {% if messages %}
+        <div class="django-messages">
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="review-page-heading">
+        <h2>Review Trainer Application</h2>
+        <p>Review the applicant's submitted qualifications before making a decision.</p>
+    </div>
+
+    <div class="review-card">
+
+        <div class="review-card-header">
+            <div>
+                <span class="review-label">APPLICANT</span>
+                <h3>
+                    {{ application.member.profile.user.get_full_name|default:application.member.profile.user.username }}
+                </h3>
+            </div>
+
+            <span class="application-status">
+                {{ application.get_status_display }}
+            </span>
+        </div>
+
+        <div class="review-details-grid">
+
+            <div class="review-detail">
+                <span>Username</span>
+                <strong>{{ application.member.profile.user.username }}</strong>
+            </div>
+
+            <div class="review-detail">
+                <span>Email</span>
+                <strong>{{ application.member.profile.user.email }}</strong>
+            </div>
+
+            <div class="review-detail">
+                <span>Phone</span>
+                <strong>{{ application.member.phone }}</strong>
+            </div>
+
+            <div class="review-detail">
+                <span>Fitness Goal</span>
+                <strong>{{ application.member.fitness_goal|default:"Not specified" }}</strong>
+            </div>
+
+            <div class="review-detail">
+                <span>Application Date</span>
+                <strong>{{ application.applied_on }}</strong>
+            </div>
+
+        </div>
+
+        <div class="submitted-qualifications">
+            <h3>Submitted Trainer Qualifications</h3>
+
+            <div class="review-detail">
+                <span>Specialization</span>
+                <strong>{{ application.specialization|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="review-detail">
+                <span>Certification</span>
+                <strong>{{ application.certification_details|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="review-detail">
+                <span>Experience</span>
+                <strong>{{ application.experience_years|default:"Not provided" }}{% if application.experience_years != None %} years{% endif %}</strong>
+            </div>
+        </div>
+
+        {% if application.status != "approved" and application.status != "rejected" %}
+
+        <form method="post" class="review-form">
+            {% csrf_token %}
+
+            <label for="admin_remarks">Admin Remarks</label>
+
+            <textarea
+                id="admin_remarks"
+                name="admin_remarks"
+                rows="4"
+                placeholder="Enter your review comments..."
+            ></textarea>
+
+            <div class="review-actions">
+
+                <button
+                    type="submit"
+                    name="action"
+                    value="approve"
+                    class="approve-button"
+                >
+                    ✓ Accept Application
+                </button>
+
+                <button
+                    type="submit"
+                    name="action"
+                    value="reject"
+                    class="reject-button"
+                >
+                    ✕ Reject Application
+                </button>
+
+            </div>
+        </form>
+
+        {% else %}
+
+        <div class="review-result">
+            <h3>Application {{ application.get_status_display }}</h3>
+            <p>
+                <strong>Admin Remarks:</strong>
+                {{ application.admin_remarks|default:"No remarks provided." }}
+            </p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <a href="{% url 'admin_applications' %}" class="button back-dashboard">
+        ← Back to Applications
+    </a>
+
+</section>
+
+{% endblock %}

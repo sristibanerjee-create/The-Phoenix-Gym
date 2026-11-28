@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="admin-list-page">
+
+    <div class="admin-list-heading">
+        <div>
+            <h2>Manage Members</h2>
+            <p>View and manage your Phoenix Gym members.</p>
+        </div>
+
+        <span class="record-count">{{ items|length }} Members</span>
+    </div>
+
+    <div class="admin-member-grid">
+
+        {% for member in items %}
+        <article class="admin-member-card">
+
+            <div class="member-card-top">
+                <div class="member-avatar">
+                    {{ member.profile.user.first_name|first|upper }}
+                </div>
+
+                <div>
+                    <h3>
+                        {{ member.profile.user.get_full_name|default:member.profile.user.username }}
+                    </h3>
+                    <span class="member-username">
+                        @{{ member.profile.user.username }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="member-card-details">
+                <div>
+                    <span class="detail-label">EMAIL</span>
+                    <p>{{ member.profile.user.email }}</p>
+                </div>
+
+                <div>
+                    <span class="detail-label">PHONE</span>
+                    <p>{{ member.phone }}</p>
+                </div>
+
+                <div>
+                    <span class="detail-label">FITNESS GOAL</span>
+                    <p>{{ member.fitness_goal }}</p>
+                </div>
+
+                <div>
+                    <span class="detail-label">JOINED ON</span>
+                    <p>{{ member.joined_on|date:"M d, Y" }}</p>
+                </div>
+            </div>
+
+            <div class="member-card-footer">
+                <span class="member-status">
+                    <span class="status-dot"></span>
+                    Active Member
+                </span>
+            </div>
+
+        </article>
+
+        {% empty %}
+        <div class="empty-state">
+            <h3>No Members Yet</h3>
+            <p>Registered members will appear here.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <a class="button back-dashboard" href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+</section>
+
+{% endblock %}

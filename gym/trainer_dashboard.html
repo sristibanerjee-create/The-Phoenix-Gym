@@ -1,0 +1,266 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="trainer-dashboard">
+
+    <div class="trainer-dashboard-heading">
+        <div>
+            <span class="trainer-eyebrow">THE PHOENIX GYM</span>
+            <h2>Trainer Dashboard</h2>
+            <p>Manage your profile, members and workout programmes.</p>
+        </div>
+        <a href="{% url 'trainer_members' %}" class="trainer-primary-btn">
+            View Assigned Members →
+        </a>
+    </div>
+
+    <!-- PROFILE -->
+    <section class="trainer-profile-card">
+
+        <div class="trainer-section-heading">
+            <div>
+                <span class="trainer-eyebrow">YOUR ACCOUNT</span>
+                <h3>My Trainer Profile</h3>
+            </div>
+
+            <a href="{% url 'trainer_profile_edit' %}"
+               class="trainer-outline-btn">
+                ✎ Edit Profile
+            </a>
+        </div>
+
+        <div class="trainer-profile-content">
+            <div class="trainer-avatar">
+                {{ trainer.profile.user.first_name|first|upper }}
+            </div>
+
+            <div class="trainer-profile-info">
+                <h4>{{ trainer.profile.user.get_full_name|default:trainer.profile.user.username }}</h4>
+                <p class="trainer-specialization">
+                    {{ trainer.specialization }}
+                </p>
+            </div>
+        </div>
+
+        <div class="trainer-profile-details">
+            <div class="trainer-detail">
+                <span>Certification</span>
+                <strong>{{ trainer.certification|default:"Not provided" }}</strong>
+            </div>
+
+            <div class="trainer-detail">
+                <span>Experience</span>
+                <strong>{{ trainer.experience_years }} years</strong>
+            </div>
+
+            <div class="trainer-detail">
+                <span>Username</span>
+                <strong>{{ trainer.profile.user.username }}</strong>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SUMMARY CARDS -->
+    <div class="trainer-stat-grid">
+
+        <div class="trainer-stat-card">
+            <span class="trainer-stat-icon">♙</span>
+            <div>
+                <span class="trainer-stat-label">Assigned Members</span>
+                <h3>{{ assigned_members|length }}</h3>
+                <p>Members under your guidance</p>
+            </div>
+        </div>
+
+        <div class="trainer-stat-card">
+            <span class="trainer-stat-icon">▤</span>
+            <div>
+                <span class="trainer-stat-label">Workout Plans</span>
+                <h3>{{ workouts|length }}</h3>
+                <p>Programmes assigned to members</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ASSIGNED MEMBERS -->
+    <section class="trainer-content-section">
+
+        <div class="trainer-section-heading">
+            <div>
+                <span class="trainer-eyebrow">YOUR CLIENTS</span>
+                <h3>My Assigned Members</h3>
+            </div>
+            <span class="trainer-count">{{ assigned_members|length }} Members</span>
+        </div>
+
+        <div class="trainer-member-grid">
+
+            {% for member in assigned_members %}
+                <article class="trainer-member-card">
+
+                    <div class="trainer-member-avatar">
+                        {{ member.profile.user.first_name|first|upper }}
+                    </div>
+
+                    <div class="trainer-member-info">
+                        <h4>{{ member.profile.user.get_full_name|default:member.profile.user.username }}</h4>
+                        <p>@{{ member.profile.user.username }}</p>
+                    </div>
+
+                    <div class="trainer-member-goal">
+                        <span>FITNESS GOAL</span>
+                        <strong>{{ member.fitness_goal|default:"Not specified" }}</strong>
+                    </div>
+
+                </article>
+            {% empty %}
+                <div class="trainer-empty-state">
+                    <span>♙</span>
+                    <h4>No Members Assigned Yet</h4>
+                    <p>Your assigned members will appear here.</p>
+                </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- ASSIGNED MEMBERS' ATTENDANCE -->
+    <section class="trainer-content-section">
+
+        <div class="trainer-section-heading">
+            <div>
+                <span class="trainer-eyebrow">MEMBER RECORDS</span>
+                <h3>Attendance Records</h3>
+            </div>
+
+            <span class="trainer-count">
+                {{ attendance_records|length }} Records
+            </span>
+        </div>
+
+        <div class="trainer-workout-grid">
+
+            {% for record in attendance_records %}
+
+                <article class="trainer-workout-card">
+
+                    <div class="trainer-workout-top">
+                        <span class="trainer-workout-icon">📅</span>
+                        <span class="trainer-workout-tag">ATTENDANCE</span>
+                    </div>
+
+                    <h4>
+                        {{ record.member.profile.user.get_full_name|default:record.member.profile.user.username }}
+                    </h4>
+
+                    <div class="trainer-workout-dates">
+
+                        <div>
+                            <span>DATE</span>
+                            <strong>
+                                {{ record.attendance_date|date:"M d, Y" }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span>STATUS</span>
+                            <strong>
+                                {{ record.status|title }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="trainer-empty-state">
+                    <span>📅</span>
+                    <h4>No Attendance Records Yet</h4>
+                    <p>Attendance records for your assigned members will appear here.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+    <!-- WORKOUT PLANS -->
+    <section class="trainer-content-section">
+
+        <div class="trainer-section-heading">
+            <div>
+                <span class="trainer-eyebrow">TRAINING PROGRAMMES</span>
+                <h3>My Workout Plans</h3>
+            </div>
+            <span class="trainer-count">{{ workouts|length }} Plans</span>
+        </div>
+
+        <div class="trainer-workout-grid">
+
+            {% for workout in workouts %}
+                <article class="trainer-workout-card">
+
+                    <div class="trainer-workout-top">
+                        <span class="trainer-workout-icon">▤</span>
+                        <span class="trainer-workout-tag">WORKOUT PLAN</span>
+                    </div>
+
+                    <h4>{{ workout.workout_name }}</h4>
+
+                    <p class="trainer-workout-member">
+                        Member: <strong>{{ workout.member.profile.user.get_full_name|default:workout.member.profile.user.username }}</strong>
+                    </p>
+
+                    <div class="trainer-workout-dates">
+                        <div>
+                            <span>START DATE</span>
+                            <strong>{{ workout.start_date }}</strong>
+                        </div>
+                        <div>
+                            <span>END DATE</span>
+                            <strong>{{ workout.end_date }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="trainer-exercises">
+                        <h5>Exercises</h5>
+
+                        <ul>
+                            {% for item in workout.workout_exercises.all %}
+                                <li>
+                                    <span>{{ item.exercise.exercise_name }}</span>
+                                    <strong>{{ item.sets }} sets × {{ item.repetitions }} reps</strong>
+                                </li>
+                            {% empty %}
+                                <li>No exercises added yet.</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    {% if workout.notes %}
+                        <div class="trainer-workout-notes">
+                            <span>NOTES</span>
+                            <p>{{ workout.notes }}</p>
+                        </div>
+                    {% endif %}
+
+                </article>
+            {% empty %}
+                <div class="trainer-empty-state">
+                    <span>▤</span>
+                    <h4>No Workout Plans Yet</h4>
+                    <p>Your assigned workout plans will appear here.</p>
+                </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+</section>
+
+{% endblock %}

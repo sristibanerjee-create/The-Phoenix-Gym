@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="admin-list-page">
+
+    <div class="admin-list-heading">
+        <div>
+            <h2>Manage Trainers</h2>
+            <p>View trainer profiles and their qualifications.</p>
+        </div>
+        <span class="record-count">{{ items|length }} Trainers</span>
+    </div>
+
+    <div class="trainer-grid">
+
+        {% for trainer in items %}
+        <article class="trainer-card">
+
+            <div class="trainer-card-header">
+                <div class="trainer-avatar">
+                    {{ trainer.profile.user.first_name|first|upper }}
+                </div>
+
+                <div>
+                    <h3>
+                        {{ trainer.profile.user.get_full_name|default:trainer.profile.user.username }}
+                    </h3>
+                    <span class="trainer-role">Fitness Trainer</span>
+                </div>
+            </div>
+
+            <div class="trainer-details">
+                <p>
+                    <strong>Username</strong>
+                    <span>{{ trainer.profile.user.username }}</span>
+                </p>
+
+                <p>
+                    <strong>Email</strong>
+                    <span>{{ trainer.profile.user.email|default:"Not provided" }}</span>
+                </p>
+
+                <p>
+                    <strong>Specialization</strong>
+                    <span>{{ trainer.specialization }}</span>
+                </p>
+
+                <p>
+                    <strong>Certification</strong>
+                    <span>{{ trainer.certification|default:"Not provided" }}</span>
+                </p>
+
+                <p>
+                    <strong>Experience</strong>
+                    <span>{{ trainer.experience_years }} years</span>
+                </p>
+            </div>
+
+            <div class="trainer-card-actions">
+                <a class="button"
+                   href="{% url 'admin_trainer_update' trainer.trainer_id %}">
+                    Edit Trainer
+                </a>
+            </div>
+
+        </article>
+
+        {% empty %}
+        <div class="empty-state">
+            <h3>No Trainers Found</h3>
+            <p>Approved trainers will appear here.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <a class="button back-dashboard" href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+</section>
+
+{% endblock %}

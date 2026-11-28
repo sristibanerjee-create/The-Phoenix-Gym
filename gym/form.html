@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel form-panel">
+    <div class="form-heading">
+        <span class="section-tag">THE PHOENIX GYM</span>
+        <h2>{{ heading }}</h2>
+
+        {% if heading == "Create Member Account" %}
+            <p>Create your account and start your fitness journey with us.</p>
+        {% endif %}
+    </div>
+
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+
+        {% for hidden in form.hidden_fields %}
+            {{ hidden }}
+        {% endfor %}
+
+        {% for field in form.visible_fields %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                    {% if field.field.required %}
+                        <span class="required-mark">*</span>
+                    {% endif %}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <div class="field-help">{{ field.help_text|safe }}</div>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <button type="submit" class="form-submit">
+            {% if heading == "Create Member Account" %}
+                Create Account
+            {% else %}
+                Save
+            {% endif %}
+        </button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,110 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+
+        <span class="hero-tag">TRAIN HARD. STAY STRONG.</span>
+
+        <h2>BUILD YOUR<br><span>STRONGER SELF.</span></h2>
+
+        <p>
+            Welcome to The Phoenix Gym. Discover your strength,
+            improve your fitness and become the best version of yourself.
+        </p>
+
+        {% if user.is_authenticated %}
+            <a class="button" href="{% url 'dashboard' %}">
+                MY DASHBOARD
+            </a>
+        {% else %}
+            <a class="button" href="{% url 'signup' %}">
+                JOIN THE PHOENIX GYM
+            </a>
+        {% endif %}
+
+    </div>
+</section>
+
+<section class="membership-section">
+
+    <div class="section-heading">
+        <span class="section-tag">MEMBERSHIP PLANS</span>
+        <h2>CHOOSE YOUR PLAN</h2>
+        <p>Find the right package to match your fitness goals.</p>
+    </div>
+
+    <div class="cards">
+
+        {% for p in plans %}
+
+        <article class="card">
+
+            <div class="plan-top">
+                <span class="plan-label">PHOENIX MEMBERSHIP</span>
+                <h3>{{ p.name }}</h3>
+            </div>
+
+            <div class="plan-price">
+                <span class="currency">₹</span>{{ p.price }}
+            </div>
+
+            <p class="plan-duration">
+                {{ p.duration_months }} month(s)
+            </p>
+
+            {% if p.description %}
+                <p class="plan-description">{{ p.description }}</p>
+            {% endif %}
+
+            <button
+                type="button"
+                class="facilities-toggle"
+                data-api="{% url 'plan_facilities_api' p.plan_id %}">
+                View Facilities
+            </button>
+
+            <div class="facility-output" hidden></div>
+
+            {% if user.is_authenticated %}
+
+                {% if user.gym_profile.role == "member" %}
+
+                    <a class="button plan-join"
+                       href="{% url 'member_choose_plan' p.plan_id %}">
+                        Choose This Plan
+                    </a>
+
+                {% else %}
+
+                    <a class="button plan-join"
+                       href="{% url 'dashboard' %}">
+                        Go to Dashboard
+                    </a>
+
+                {% endif %}
+
+            {% else %}
+
+                <a class="button plan-join"
+                   href="{% url 'signup' %}?next_plan={{ p.plan_id }}">
+                    Create Account & Choose Plan
+                </a>
+
+            {% endif %}
+
+        </article>
+
+        {% empty %}
+
+        <p>No membership plans are currently available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
